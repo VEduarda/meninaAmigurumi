@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menina Amigurumi — Artesanatos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'artesanatos/css/style.css' %}?v=2">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{% url 'pagina' %}" class="brand">
+                <div class="brand-mark">
+                    <img src="{% static 'artesanatos/img/logo.jpeg' %}" alt="Logo">
+                </div>
+                <div>
+                    <h1 class="brand-title">Menina Amigurumi</h1>
+                    <span class="brand-sub">Artesanatos feitos à mão</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#informacoes" class="nav-link">Informações da Loja</a>
+                <a href="#produtos" class="nav-link">Produtos Disponíveis</a>
+                <a href="#contatos" class="nav-link">Contatos</a>
+            </nav>
+
+            <div class="nav-actions">
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'painel' %}" class="btn btn-primary btn-sm">Área Admin</a>
+                    <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Sair</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Entrar (Admin)</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Informações da Loja -->
+        <section id="informacoes" class="section-block hero-store">
+            <div>
+                <span class="hero-badge">Ateliê Menina Amigurumi</span>
+                <h2>Peças artesanais exclusivas feitas com carinho e criatividade</h2>
+                <p>
+                    Bem-vinda à Menina Amigurumi! Trabalhamos com amigurumis, crochê, macramê,
+                    tapetes e linhas selecionadas. Cada peça é produzida artesanalmente com
+                    atenção aos detalhes, cores vibrantes e acabamento pensado para encantar.
+                </p>
+            </div>
+            <div class="store-highlights">
+                <div class="highlight-card">
+                    <span class="highlight-value" id="loja-qtd-produtos">0</span>
+                    <span class="highlight-label">Produtos disponíveis agora</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value" id="loja-qtd-categorias">0</span>
+                    <span class="highlight-label">Categorias em destaque</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value">100%</span>
+                    <span class="highlight-label">Produção artesanal</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-value">Sob medida</span>
+                    <span class="highlight-label">Encomendas personalizadas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos Disponíveis (Carrossel) -->
+        <section id="produtos" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Produtos Disponíveis</h2>
+                    <p class="section-subtitle">Navegue pelo carrossel para conferir os artesanatos disponíveis para venda.</p>
+                </div>
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-btn" id="public-prev" aria-label="Slide anterior">‹</button>
+                    <button type="button" class="carousel-btn" id="public-next" aria-label="Próximo slide">›</button>
+                </div>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="public-carousel-track"></div>
+                </div>
+                <div class="empty-state" id="public-empty" style="display: none;">
+                    Nenhum produto disponível no momento.
+                </div>
+                <div class="carousel-dots" id="public-dots"></div>
+            </div>
+        </section>
+
+        <!-- Contatos -->
+        <section id="contatos" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Contatos</h2>
+                    <p class="section-subtitle">Fale com a Menina Amigurumi para tirar dúvidas ou fazer encomendas.</p>
+                </div>
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <span class="contact-label">WhatsApp</span>
+                    <span class="contact-value">(14) 99999-0000</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-value">@menina.amigurumi</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">E-mail</span>
+                    <span class="contact-value">contato@lojinha.com.br</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Atendimento</span>
+                    <span class="contact-value">Segunda a Sábado — 09h às 18h</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Detalhes (Público) -->
+    <div id="modal-detalhe-publico" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Detalhes do artesanato</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="fechar-detalhe-publico">Fechar</button>
+            </div>
+            <div id="detalhe-publico-conteudo"></div>
+        </div>
+    </div>
+
+    <script src="{% static 'artesanatos/js/carrossel.js' %}"></script>
+    <script src="{% static 'artesanatos/js/loja.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrador — Menina Amigurumi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'artesanatos/css/style.css' %}?v=2">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{% url 'painel' %}" class="brand">
+                <div class="brand-mark">
+                    <img src="{% static 'artesanatos/img/logo.jpeg' %}" alt="Logo">
+                </div>
+                <div>
+                    <h1 class="brand-title">Menina Amigurumi</h1>
+                    <span class="brand-sub">Painel do Administrador</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <span class="user-pill">Admin: {{ user.username }}</span>
+                <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="hamburger-menu" id="hamburger-menu">
+                    <button type="button" class="menu-item" id="menu-ir-cadastrar">Cadastrar Art.</button>
+                    <button type="button" class="menu-item" id="menu-ir-consultar">Consultar</button>
+                    <div class="menu-divider"></div>
+                    <a href="{% url 'pagina' %}" class="menu-item">Ver Loja Pública</a>
+                    <a href="/admin/" class="menu-item">Django Admin</a>
+                    <div class="menu-divider"></div>
+                    <a href="{% url 'logout' %}" class="menu-item menu-item-danger">Sair</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Painéis de Cadastro e Consulta -->
+        <div class="admin-panels-grid">
+            <section id="secao-cadastrar" class="panel">
+                <h2 class="section-title" style="margin-bottom: 14px;">Cadastrar Artesanato</h2>
+                <form id="formulario-criar">
+                    <div class="field">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao" class="input" placeholder="Ex.: Urso Amigurumi Lilás">
+                    </div>
+
+                    <div class="field">
+                        <label for="classificacao">Classificação</label>
+                        <select id="classificacao" class="input">
+                            <option value="">Selecione a classificação...</option>
+                            <option value="Chaveiro">Chaveiro</option>
+                            <option value="Amigurumi">Amigurumi</option>
+                            <option value="Tapetes">Tapetes</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="quant">Quantidade</label>
+                        <input type="number" id="quant" class="input" placeholder="Ex.: 8">
+                    </div>
+
+                    <div class="field">
+                        <label for="imagem">Imagem (opcional)</label>
+                        <div class="upload-box">
+                            <input type="file" id="imagem" accept="image/*">
+                            <div class="preview-wrap" id="preview-criar-wrap">
+                                <img id="preview-criar" alt="Pré-visualização da imagem">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="disponivel" checked>
+                        <label for="disponivel">Disponível para venda</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" style="margin-top: 12px;">Cadastrar artesanato</button>
+                </form>
+
+                <p id="mensagem" class="alert alert-error"></p>
+                <p id="sucesso" class="alert alert-success"></p>
+            </section>
+
+            <section id="secao-consultar" class="panel">
+                <h2 class="section-title" style="margin-bottom: 14px;">Consultar Artesanatos</h2>
+
+                <div class="field">
+                    <label for="busca">Filtrar categorias por descrição ou classificação</label>
+                    <div class="row-inline">
+                        <input type="search" id="busca" class="input" placeholder="Digite para consultar...">
+                        <button type="button" class="btn btn-secondary" id="btn-limpar-busca">Limpar</button>
+                    </div>
+                </div>
+
+                <form id="form-consulta-id">
+                    <div class="field">
+                        <label for="consulta-id">Consultar registro específico por ID</label>
+                        <div class="row-inline">
+                            <input type="number" id="consulta-id" class="input" placeholder="ID (ex.: 1)" min="1">
+                            <button type="submit" class="btn btn-primary">Consultar</button>
+                        </div>
+                    </div>
+                </form>
+
+                <p id="mensagem-consulta" class="alert alert-error"></p>
+
+                <div id="consulta-resultado" class="consulta-box">
+                    <div class="consulta-card-inner" id="consulta-detalhes"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Carrosséis por Categoria -->
+        <section class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Catálogo por Categoria</h2>
+                    <p class="section-subtitle">Cada categoria possui seu carrossel com opções de editar, alterar disponibilidade e deletar.</p>
+                </div>
+            </div>
+
+            <div id="categorias-container"></div>
+        </section>
+    </main>
+
+    <!-- Modal de Edição -->
+    <div id="modal-editar" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Editar artesanato</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="fechar-modal">Fechar</button>
+            </div>
+            <form id="formulario-editar">
+                <input type="hidden" id="edit-id">
+                <div class="field">
+                    <label for="edit-descricao">Descrição</label>
+                    <input type="text" id="edit-descricao" class="input">
+                </div>
+                <div class="field">
+                    <label for="edit-classificacao">Classificação</label>
+                    <select id="edit-classificacao" class="input">
+                        <option value="Chaveiro">Chaveiro</option>
+                        <option value="Amigurumi">Amigurumi</option>
+                        <option value="Tapetes">Tapetes</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="edit-quant">Quantidade</label>
+                    <input type="number" id="edit-quant" class="input">
+                </div>
+                <div class="field">
+                    <label for="edit-imagem">Alterar imagem (opcional)</label>
+                    <div class="upload-box">
+                        <input type="file" id="edit-imagem" accept="image/*">
+                        <div class="preview-wrap" id="preview-edit-wrap">
+                            <img id="preview-edit" alt="Imagem do produto">
+                        </div>
+                    </div>
+                    <div class="checkbox-row" id="remover-imagem-row" style="display: none;">
+                        <input type="checkbox" id="edit-remover-imagem">
+                        <label for="edit-remover-imagem">Remover imagem atual</label>
+                    </div>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="edit-disponivel">
+                    <label for="edit-disponivel">Disponível para venda</label>
+                </div>
+
+                <p id="mensagem-editar" class="alert alert-error"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelar-editar">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'artesanatos/js/carrossel.js' %}"></script>
+    <script src="{% static 'artesanatos/js/admin_painel.js' %}"></script>
+</body>
+</html>

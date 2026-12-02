@@ -1,0 +1,233 @@
+[
+{
+  "model": "artesanatos.artesanato",
+  "pk": 13,
+  "fields": {
+    "descricao": "Chaveiro de Capivara",
+    "classificacao": "Chaveiro",
+    "quant": 3,
+    "disponivel": true,
+    "imagem": "artesanatos/Capivara.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 14,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Amarela",
+    "classificacao": "Chaveiro",
+    "quant": 2,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaAmarela.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 15,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Verde",
+    "classificacao": "Chaveiro",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaVerde.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 16,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Azul",
+    "classificacao": "Chaveiro",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaAzul.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 17,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Branca",
+    "classificacao": "Chaveiro",
+    "quant": 3,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaBranca.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 18,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Rosa",
+    "classificacao": "Chaveiro",
+    "quant": 3,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaRosa.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 19,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Laranja",
+    "classificacao": "Chaveiro",
+    "quant": 2,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaLaranja.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 20,
+  "fields": {
+    "descricao": "Chaveiro de Estrela Roxa",
+    "classificacao": "Chaveiro",
+    "quant": 2,
+    "disponivel": true,
+    "imagem": "artesanatos/estrelaRoxa.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 21,
+  "fields": {
+    "descricao": "Dinoussauro",
+    "classificacao": "Amigurumi",
+    "quant": 3,
+    "disponivel": true,
+    "imagem": "artesanatos/dinoussauro.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 22,
+  "fields": {
+    "descricao": "Vovózinha",
+    "classificacao": "Amigurumi",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/vovo.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 23,
+  "fields": {
+    "descricao": "Vaquinha",
+    "classificacao": "Amigurumi",
+    "quant": 3,
+    "disponivel": true,
+    "imagem": "artesanatos/vaca.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 24,
+  "fields": {
+    "descricao": "Girafa",
+    "classificacao": "Amigurumi",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/girafa.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 25,
+  "fields": {
+    "descricao": "Menina",
+    "classificacao": "Amigurumi",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/menina.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 26,
+  "fields": {
+    "descricao": "Abelhinha",
+    "classificacao": "Amigurumi",
+    "quant": 2,
+    "disponivel": true,
+    "imagem": "artesanatos/abelha.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 27,
+  "fields": {
+    "descricao": "Tartaruguinha",
+    "classificacao": "Amigurumi",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/tartaruga.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 28,
+  "fields": {
+    "descricao": "Kit de Passadeira e Tapete",
+    "classificacao": "Tapetes",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/kit.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 29,
+  "fields": {
+    "descricao": "Tapete",
+    "classificacao": "Tapetes",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/tapete.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 30,
+  "fields": {
+    "descricao": "Tapete Felpudo Oval",
+    "classificacao": "Tapetes",
+    "quant": 2,
+    "disponivel": true,
+    "imagem": "artesanatos/tapeteOval.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 31,
+  "fields": {
+    "descricao": "Tapete Grande de Hexagonais",
+    "classificacao": "Tapetes",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/tapeteHexagonais.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 32,
+  "fields": {
+    "descricao": "Capa para Galão de Água",
+    "classificacao": "Outros",
+    "quant": 1,
+    "disponivel": true,
+    "imagem": "artesanatos/capa.jpeg"
+  }
+},
+{
+  "model": "artesanatos.artesanato",
+  "pk": 33,
+  "fields": {
+    "descricao": "Suculenta Decorativa",
+    "classificacao": "Outros",
+    "quant": 5,
+    "disponivel": true,
+    "imagem": "artesanatos/suculenta.jpeg"
+  }
+}
+]
