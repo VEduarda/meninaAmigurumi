@@ -1,4 +1,4 @@
-# API de Artesanatos — Lojinha Vi
+# API de Artesanatos — Menina Amigurumi
 
 Projeto desenvolvido em Django para gerenciar o catálogo de uma loja de artesanatos, oferecendo uma API REST em JSON e uma interface web que consome a API via `fetch` sem recarregar a página (cadastro, listagem, consulta por texto e por ID, alteração completa/disponibilidade, upload de imagem e exclusão).
 
